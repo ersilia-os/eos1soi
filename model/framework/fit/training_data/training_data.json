@@ -5,7 +5,7 @@
   "subtask": "Activity prediction",
   "ml_task": "classification",
   "status": "extracted",
-  "caveat": "Inactive compounds more than 0.90 similar (Tanimoto) to an active were removed before training. Only 37 of the 5,584 compounds are active.",
+  "caveat": "Inactive compounds more than 0.90 similar (Tanimoto) to an active were removed before training. Only 37 of the 39 published hits are labelled active: plicamycin is in the file as 0, and satraplatin is missing, because RDKit can't read it.",
   "licence_note": "Licence values are copied from the October record and are under review.",
   "label_origin": "measured",
   "negatives": "measured",
@@ -19,16 +19,17 @@
       "n_rows": 5584,
       "n_positives": 37,
       "label_type": "binary",
-      "label_rule": "1 = listed as active against non-growing uropathogenic E. coli, 0 = any other screened compound",
+      "label_rule": "1 = listed as active against non-growing uropathogenic E. coli (37 of the 39 published hits), 0 = any other screened compound",
       "n_excluded": 0,
-      "n_dropped": 0,
+      "n_dropped": 962,
       "n_unparseable_smiles": 0,
       "source": "https://github.com/ersilia-os/eos1soi/blob/d7317045e1e5b20cc164d8fa40043e34f118179f/model/framework/fit/data/train_filtered.csv",
       "former_name": "antimicrobial_proba",
       "data_license": "NOASSERTION",
       "data_license_basis": "unrecorded",
       "evidence": "fit/README.md and fit log: final model trained on all 5,584 compounds, 37 actives",
-      "note": "train_filtered.csv is the curated set; train.csv is the unfiltered superset. Descriptors: CheMeleon (eos9o72) and CLAMP (eos3l5f)."
+      "note": "n_dropped: 5 unreadable structures, 950 repeats and 7 inactives too similar to an active. train_filtered.csv is the curated set; train.csv is the unfiltered superset. Descriptors: CheMeleon (eos9o72) and CLAMP (eos3l5f).",
+      "confidence": "high"
     }
   ],
   "migration": {
